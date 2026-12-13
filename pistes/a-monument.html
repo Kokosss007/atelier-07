@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Piste A · Le monument · L'Atelier 07</title>
+<meta name="description" content="Piste de refonte A pour L'Atelier 07 : le nom du carnet en monument.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14100D">
+<link rel="icon" href="../favicon.ico" sizes="48x48 32x32">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preload" href="polices/libre-franklin-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="polices/source-serif-4-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Libre Franklin";font-weight:700;font-display:swap;src:url(polices/libre-franklin-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Serif 4";font-weight:400;font-display:swap;src:url(polices/source-serif-4-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Serif 4";font-weight:600;font-display:swap;src:url(polices/source-serif-4-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Serif 4";font-style:italic;font-weight:400;font-display:swap;src:url(polices/source-serif-4-latin-400-italic.woff2) format("woff2")}
+
+/* Piste A · Le monument
+   Un fond (espresso), une encre (crème), un accent (ambre cuivré), une section entièrement ambre.
+   Libre Franklin 700 pour les titres, Source Serif 4 pour lire. Coins carrés partout. */
+:root{
+  --bg:#14100D; --surface:#1F1913; --ink:#ECEAE6; --muted:#C4B6A2;
+  --accent:#E3A25B; --accent-ink:#14100D;
+  --field:#E3A25B; --field-ink:#14100D;
+  --paper:#ECEAE6; --paper-ink:#14100D; --paper-muted:#5C5045;
+  --disp:"Libre Franklin","Helvetica Neue",Arial,sans-serif;
+  --text:"Source Serif 4",Georgia,serif;
+  --small:clamp(.8125rem,.79rem + .1vw,.875rem);
+  --body:clamp(1.0625rem,1rem + .25vw,1.1875rem);
+  --lead:clamp(1.25rem,1.1rem + .7vw,1.625rem);
+  --head:clamp(2rem,1.3rem + 3.2vw,4rem);
+  --m:28px; --gap:24px;
+  --out:cubic-bezier(.16,1,.3,1); --io:cubic-bezier(.77,0,.175,1);
+  color-scheme:dark;
+}
+@media (max-width:700px){:root{--m:20px; --gap:16px}}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--body)/1.55 var(--text);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+::selection{background:var(--accent);color:var(--accent-ink)}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{padding-inline:var(--m)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap)}
+h1,h2,h3{font-family:var(--disp);font-weight:700;margin:0;letter-spacing:-.035em;line-height:.92}
+p{margin:0}
+
+/* ---------- le bouton (un seul dessin sur toute la page) ---------- */
+.btn{display:inline-flex;align-items:center;gap:.6em;min-height:52px;padding:0 24px;background:var(--accent);color:var(--accent-ink);
+  font:700 1rem/1 var(--disp);letter-spacing:-.01em;text-decoration:none;border:0;cursor:pointer;
+  transition:transform .18s var(--out),background-color .2s}
+.btn:hover{background:var(--ink)}
+.btn:active{transform:scale(.97)}
+.btn svg{transition:transform .25s var(--out)}
+.btn:hover svg{transform:translateX(4px)}
+
+/* ================= HERO : un mot, rogné ================= */
+.hero{position:relative;height:100svh;min-height:620px;overflow:hidden}
+.bar{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:baseline;padding:var(--m) var(--m) 0}
+.mark{font:700 1rem/1 var(--disp);letter-spacing:-.02em;text-decoration:none}
+.nav{display:flex;gap:28px;font:700 1rem/1 var(--disp);letter-spacing:-.01em}
+.nav a{text-decoration:none;position:relative;padding:6px 0}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s var(--out)}
+.nav a:hover::after,.nav a[aria-current]::after{transform:scaleX(1)}
+.intro{position:relative;z-index:2;padding:56px var(--m) 0;max-width:calc(34ch + 2 * var(--m))}
+.intro p{font-size:var(--lead);line-height:1.35}
+.intro .btn{margin-top:28px;white-space:nowrap}
+.monument{position:absolute;left:0;right:0;bottom:0;height:100%;pointer-events:none}
+.monument h1{position:absolute;left:-10vw;bottom:-.17em;font-size:clamp(300px,41.6vw,760px);line-height:.8;text-transform:uppercase;white-space:nowrap;
+  letter-spacing:-.045em;color:var(--ink);transform-origin:50% 100%;will-change:transform}
+.monument h1 span{display:inline-block}
+.hero .note{position:absolute;z-index:2;right:var(--m);top:calc(56px + var(--m) + 1rem + 8px);max-width:26ch;text-align:right;font-size:var(--body);color:var(--muted)}
+.hero .note b{color:var(--ink);font-weight:600}
+@media (max-width:1100px){
+  .hero{height:auto;min-height:0}
+  .monument{position:relative;height:auto}
+  .monument h1{position:relative;left:-6vw;bottom:auto;margin:160px 0 -.15em;font-size:44vw;display:block}
+}
+@media (max-width:700px){
+  .nav a:not(.nav-keep){display:none}
+  .intro{padding-top:40px;max-width:none}
+  .intro p{font-size:1.25rem;line-height:1.4}
+  .monument h1{left:-7vw;font-size:44vw;margin-top:120px}
+  .hero .note{position:relative;top:auto;right:auto;text-align:left;padding:24px var(--m) 0;max-width:none;font-size:1.0625rem}
+}
+
+/* ================= LE TEMPS : la chose vivante ================= */
+.temps{padding-block:200px 120px}
+.temps-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:24px 48px;margin-bottom:56px}
+.temps-head h2{font-size:var(--head);max-width:12ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:48px;padding:0 18px;border:0;background:var(--surface);color:var(--ink);font:700 1rem/1 var(--disp);letter-spacing:-.01em;cursor:pointer;
+  transition:background-color .2s,color .2s,transform .15s var(--out)}
+.chip:hover{background:#2C241C}
+.chip:active{transform:scale(.96)}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.poster{list-style:none;margin:0;padding:0;min-height:5.6em;font-size:clamp(52px,8.4vw,140px)}
+.poster li{display:flex;align-items:baseline;justify-content:space-between;gap:24px}
+.poster a{text-decoration:none;display:flex;align-items:baseline;justify-content:space-between;gap:24px;width:100%;transition:color .2s}
+.poster .nom{font-family:var(--disp);font-weight:700;text-transform:uppercase;letter-spacing:-.045em;line-height:.94;white-space:nowrap}
+.poster .det{font-size:var(--body);font-variant-numeric:tabular-nums;color:var(--muted);text-align:right;white-space:nowrap;line-height:1.3;transition:color .2s}
+.poster a:hover,.poster a:focus-visible{color:var(--accent)}
+.poster a:hover .det{color:var(--accent)}
+.js .poster li.neuf{animation:ligne .7s var(--out) both;animation-delay:calc(var(--i) * 70ms)}
+@keyframes ligne{from{opacity:0;transform:translateY(.25em)}}
+.temps-foot{margin-top:48px;display:flex;flex-wrap:wrap;gap:12px 32px;align-items:baseline;font-size:var(--lead)}
+.temps-foot a{font-family:var(--disp);font-weight:700;font-size:1rem;letter-spacing:-.01em}
+@media (max-width:700px){
+  .temps{padding-block:120px 96px}
+  .poster{font-size:9vw}
+  .poster a{display:block;padding-bottom:20px}
+  .poster .det{display:block;text-align:left;margin-top:6px;font-size:.9375rem}
+}
+
+/* ================= QUATRE GESTES : bande de panneaux inégaux ================= */
+.gestes{padding:120px 0 0}
+.gestes h2{font-size:var(--head);grid-column:3 / span 8;margin-bottom:64px}
+.band{display:flex;height:68svh;min-height:420px}
+.band a{position:relative;display:block;overflow:hidden;flex-grow:var(--g);flex-basis:0;transition:flex-grow .5s var(--out);text-decoration:none;background:var(--surface)}
+.band a:hover{flex-grow:6}
+.band img{width:100%;height:100%;object-fit:cover}
+.band a:first-child img{animation:drift 22s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.12) translate(-2%,-1%)}}
+.band .t{position:absolute;left:0;top:0;padding:24px 28px 40px var(--m);color:var(--paper);
+  background:radial-gradient(120% 120% at 0 0,rgba(10,8,6,.55),rgba(10,8,6,0) 70%)} /* taste-skill-ignore : voile neutre sous le titre posé sur la photo */
+.band .tn{display:block;font:700 var(--lead)/1.05 var(--disp);letter-spacing:-.03em}
+.band .ts{display:block;font-size:var(--body);margin-top:8px}
+.band .k{position:absolute;left:var(--m);bottom:14px;font:700 1rem/1 var(--disp);color:var(--paper);opacity:0;transform:translateY(6px);transition:opacity .3s,transform .4s var(--out)}
+.band a:hover .k{opacity:1;transform:none}
+.gestes .cap{padding:20px var(--m) 0;color:var(--muted);font-size:var(--body);max-width:calc(70ch + 2 * var(--m))}
+@media (max-width:700px){
+  .gestes h2{grid-column:1 / -1;font-size:1.75rem;margin-bottom:32px}
+  .band{flex-wrap:wrap;height:84svh}
+  .band a,.band a:hover{flex:none;height:50%}
+  .band a:nth-child(1),.band a:nth-child(4){width:64%}
+  .band a:nth-child(2),.band a:nth-child(3){width:36%}
+  .band .t{padding:16px 16px 32px var(--m)}
+  .band .ts{display:none}
+  .band .k{opacity:1;transform:none}
+}
+
+/* ================= TOUT LE CARNET : colonnes de noms ================= */
+.index{padding-block:20vh}
+.index h2{font-size:var(--lead);letter-spacing:-.025em;margin-bottom:96px;grid-column:1 / span 4}
+.col{grid-column:span 3;font-size:var(--body);line-height:1.3}
+.col:nth-of-type(1){grid-column:1 / span 3}
+.col:nth-of-type(2){grid-column:4 / span 3}
+.col:nth-of-type(3){grid-column:7 / span 3}
+.col h3{font:700 var(--body)/1.25 var(--disp);letter-spacing:-.01em;margin-bottom:1.25em}
+.col ul{list-style:none;margin:0;padding:0}
+.col li a{display:inline-block;padding:2px 0;color:var(--muted);text-decoration:none;transition:color .15s}
+.col li a:hover,.col li a:focus-visible,.col li a.lit{color:var(--ink)}
+.col .sum{display:none}
+.apercu{grid-column:10 / span 3;grid-row:2;font-size:var(--body);line-height:1.4;min-height:8em}
+.apercu b{font:700 var(--body)/1.25 var(--disp);display:block;margin-bottom:.4em;letter-spacing:-.01em}
+.apercu span{color:var(--muted);display:block;margin-top:.6em;font-variant-numeric:tabular-nums}
+.index .tout{grid-column:1 / -1;margin-top:64px;font:700 1rem/1 var(--disp)}
+@media (max-width:900px){
+  .index{padding-block:96px}
+  .index h2{font-size:1.5rem;margin-bottom:48px;grid-column:1 / -1}
+  .col,.col:nth-of-type(n){grid-column:1 / -1;margin-bottom:40px;font-size:1.125rem;line-height:1.4}
+  .col .sum{display:block;margin-top:12px;color:var(--muted)}
+  .apercu{display:none}
+}
+
+/* ================= SECTION AMBRE : à côté, les faits ; au large, le texte ================= */
+.ambre{background:var(--field);color:var(--field-ink);padding:160px 0 168px}
+.ambre ::selection{background:var(--field-ink);color:var(--field)}
+.ambre .row{display:grid;grid-template-columns:34vw 1fr;column-gap:0}
+.ambre .side{padding-left:var(--m);padding-right:32px}
+.ambre h2{font-size:var(--lead);letter-spacing:-.03em;margin-bottom:40px}
+.facts{display:grid;gap:20px;font-size:var(--small)}
+.facts dt{opacity:1;color:#4A3016}
+.facts dd{margin:2px 0 0;font:700 1rem/1.2 var(--disp)}
+.ambre .large{font-size:var(--lead);line-height:1.38;max-width:calc(90vw - 34vw);padding-right:var(--m)}
+.ambre .large p+p{margin-top:.8em}
+.ambre .row2{margin-top:120px}
+.ambre .lbl{font:700 1rem/1.2 var(--disp)}
+.rec{display:flex;flex-wrap:wrap;gap:40px 64px}
+.rec ul{list-style:none;margin:0;padding:0;width:330px;font-size:var(--body)}
+.rec li{display:flex;justify-content:space-between;gap:16px;padding:5px 0}
+.rec li span:last-child{color:#4A3016;font-variant-numeric:tabular-nums;text-align:right}
+.rec h3{font:700 1rem/1.2 var(--disp);margin:0 0 12px}
+@media (max-width:800px){
+  .ambre{padding:96px 0}
+  .ambre .row{grid-template-columns:1fr;row-gap:40px}
+  .ambre .side,.ambre .large{padding-inline:var(--m)}
+  .facts{grid-template-columns:1fr 1fr}
+  .ambre .row2 .rec{padding-inline:var(--m)}
+  .ambre .row2{margin-top:72px}
+  .rec ul{width:100%}
+}
+
+/* ================= PARTAGE : la phrase en caractères d'affiche ================= */
+.partage{background:var(--paper);color:var(--paper-ink);display:grid;grid-template-rows:auto auto auto;padding:var(--m)}
+.partage .q{font-size:var(--lead);max-width:30ch;line-height:1.4}
+.partage h2{font-size:clamp(48px,7.6vw,150px);text-transform:uppercase;letter-spacing:-.05em;line-height:.9;margin:200px 0 96px}
+.partage h2 a{text-decoration:none;display:inline-block;transition:color .25s}
+.partage h2 a:hover{color:#A65A1E}
+.partage h2 a .fl{display:inline-block;transition:transform .35s var(--out)}
+.partage h2 a:hover .fl{transform:translateX(.12em)}
+.partage .pied{display:flex;justify-content:space-between;gap:24px;font-size:var(--small);color:var(--paper-muted)}
+.partage .pied a{color:var(--paper-ink)}
+@media (max-width:700px){
+  .partage h2{font-size:11.5vw;margin:120px 0 64px}
+  .partage .pied{flex-direction:column;gap:12px}
+}
+
+/* ================= PIED : sobre ================= */
+.pied-page{padding:96px var(--m) 40px;font-size:var(--body)}
+.pied-page .grid>div{grid-column:span 3}
+.pied-page h3{font:700 1rem/1.2 var(--disp);letter-spacing:-.01em;margin-bottom:12px}
+.pied-page ul{list-style:none;margin:0;padding:0;color:var(--muted);line-height:1.7}
+.pied-page a{text-decoration:none}
+.pied-page a:hover{color:var(--ink)}
+.legal{margin-top:96px;color:var(--muted);font-size:var(--small);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:700px){.pied-page .grid>div{grid-column:span 6;margin-bottom:32px}}
+
+/* ================= mouvement ================= */
+.js [data-reveal]{opacity:0;transform:translateY(24px);transition:opacity .7s var(--out),transform .9s var(--out);transition-delay:calc(var(--i,0) * 80ms)}
+.js [data-reveal].is-in{opacity:1;transform:none}
+.js .rise{animation:rise .9s var(--out) both;animation-delay:calc(var(--i,0) * 90ms + 150ms)}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+.js .monument h1 span{animation:monte 1.2s var(--out) .15s both}
+@keyframes monte{from{transform:translateY(38%);clip-path:inset(0 0 100% 0)}to{transform:none;clip-path:inset(0 0 -20% 0)}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:1ms!important;animation-delay:0s!important;transition-duration:1ms!important}
+  .js [data-reveal]{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hero" id="haut">
+  <div class="bar">
+    <a class="mark rise" style="--i:0" href="../">L'Atelier 07</a>
+    <nav class="nav rise" style="--i:1" aria-label="Principale">
+      <a href="../#boire/recettes">Recettes</a>
+      <a href="../#boire/adresses">Adresses</a>
+      <a class="nav-keep" href="../#manger/accueil">Manger</a>
+    </nav>
+  </div>
+  <div class="intro">
+    <p class="rise" style="--i:2">L'Atelier 07, c'est le carnet de recettes de Corentin&nbsp;: cafés, thés, chocolats et douceurs, testés à Montréal.</p>
+    <a class="btn rise" style="--i:3" href="../#boire/recettes">Ouvrir le carnet
+      <svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+  </div>
+  <p class="note rise" style="--i:4"><b>81 recettes</b> dans le carnet Boire. Le carnet Manger se remplit doucement.</p>
+  <div class="monument"><h1 id="mot"><span>Boire</span></h1></div>
+</header>
+
+<main>
+  <section class="temps wrap" id="temps" aria-labelledby="tempsT">
+    <div class="temps-head">
+      <h2 id="tempsT" data-reveal>T'as combien de temps&nbsp;?</h2>
+      <div class="chips" role="group" aria-label="Temps que tu as devant toi" data-reveal style="--i:1">
+        <button class="chip" type="button" data-de="0" data-a="2">2 min</button>
+        <button class="chip" type="button" data-de="3" data-a="5" aria-pressed="true">5 min</button>
+        <button class="chip" type="button" data-de="6" data-a="15">15 min</button>
+        <button class="chip" type="button" data-de="16" data-a="60">1 h</button>
+        <button class="chip" type="button" data-de="61" data-a="239">Un après-midi</button>
+        <button class="chip" type="button" data-de="240" data-a="99999">Toute la nuit</button>
+      </div>
+    </div>
+    <ol class="poster" id="poster" aria-live="polite">
+      <li class="on" style="--i:0"><a href="../#boire/recette/americano"><span class="nom">Americano</span><span class="det">3 min · Cafés</span></a></li>
+      <li class="on" style="--i:1"><a href="../#boire/recette/matcha-latte"><span class="nom">Matcha Latte</span><span class="det">4 min · Thés</span></a></li>
+      <li class="on" style="--i:2"><a href="../#boire/recette/espresso-tonic"><span class="nom">Espresso Tonic</span><span class="det">3 min · Glacées</span></a></li>
+      <li class="on" style="--i:3"><a href="../#boire/recette/creme-fouettee"><span class="nom">Crème Fouettée</span><span class="det">5 min · Sirops</span></a></li>
+      <li class="on" style="--i:4"><a href="../#boire/recette/macchiato"><span class="nom">Macchiato</span><span class="det">4 min · Cafés</span></a></li>
+      <li class="on" style="--i:5"><a href="../#boire/recette/cortado"><span class="nom">Cortado</span><span class="det">4 min · Cafés</span></a></li>
+    </ol>
+    <p class="temps-foot" data-reveal><span id="compte">25 recettes tiennent en 5 min ou moins.</span> <a href="../#boire/recettes">Voir tout le carnet</a></p>
+  </section>
+
+  <section class="gestes" aria-labelledby="gestesT">
+    <div class="grid wrap"><h2 id="gestesT" data-reveal>Quatre tasses, quatre gestes</h2></div>
+    <div class="band" id="band" data-reveal style="--i:1">
+      <a href="../#boire/recette/espresso" style="--g:5"><img src="../espresso.webp" width="1448" height="1086" alt="Un espresso dans une tasse en verre, sa crema rousse, sur un comptoir sombre"><span class="t"><span class="tn">Espresso</span><span class="ts">18 g qui sortent en 36 g</span></span></a>
+      <a href="../#boire/recette/cappuccino" style="--g:2"><img src="../cappuccino.webp" width="1448" height="1086" alt="Un cappuccino saupoudré de cacao dans une tasse claire" loading="lazy"><span class="k">Cappuccino</span></a>
+      <a href="../#boire/recette/latte-citrouille-epicee" style="--g:3"><img src="../latte-citrouille-epicee-vertical.webp" width="860" height="1290" alt="Un latte citrouille épicée surmonté de crème fouettée, à côté d'une citrouille" loading="lazy"><span class="k">Latte citrouille</span></a>
+      <a href="../#boire/recette/chai-latte" style="--g:2"><img src="../chai-latte.webp" width="1448" height="1086" alt="Un chai latte dans un mug, entouré de cannelle et de gingembre" loading="lazy"><span class="k">Chai latte</span></a>
+    </div>
+    <p class="cap" data-reveal>De gauche à droite&nbsp;: extraire, mousser, épicer, laisser mijoter. Tout le reste du carnet part de là.</p>
+  </section>
+
+  <section class="index wrap" aria-labelledby="indexT">
+    <div class="grid">
+      <h2 id="indexT" data-reveal>Tout le carnet</h2>
+      <div class="col" data-reveal data-g="cafes,chocolats" data-nom="Cafés et chocolats"></div>
+      <div class="col" data-reveal style="--i:1" data-g="thes,tisanes" data-nom="Thés et tisanes"></div>
+      <div class="col" data-reveal style="--i:2" data-g="glacees,softs,douceurs" data-nom="Glacées et douceurs"></div>
+      <div class="apercu" id="apercu" aria-live="polite"><b>Passe sur un nom</b>Sa phrase et son temps s'affichent ici.</div>
+      <a class="tout" href="../#boire/recettes" data-reveal>Les 81 recettes, rangées par famille</a>
+    </div>
+  </section>
+
+  <section class="ambre" aria-labelledby="moiT">
+    <div class="row">
+      <div class="side">
+        <h2 id="moiT" data-reveal>Moi c'est Corentin</h2>
+        <dl class="facts" data-reveal style="--i:1">
+          <div><dt>Écrit à</dt><dd>Montréal</dd></div>
+          <div><dt>Dans le carnet</dt><dd>81 recettes</dd></div>
+          <div><dt>Familles</dt><dd>9, de l'espresso aux sirops</dd></div>
+        </dl>
+      </div>
+      <div class="large" data-reveal style="--i:2">
+        <p>J'aime préparer de bonnes boissons à la maison, et surtout les partager avec mes proches. Alors j'ai réuni ici tout ce que j'ai appris en route&nbsp;: les bonnes doses, les bons gestes, les petites astuces qui changent tout.</p>
+        <p>Un café, un chocolat chaud, une douceur&nbsp;: sers-toi.</p>
+      </div>
+    </div>
+    <div class="row row2">
+      <div class="side"><p class="lbl" data-reveal>Qui écrit dedans</p></div>
+      <div class="rec" data-reveal style="--i:1">
+        <ul aria-label="Les auteurs">
+          <li><span>Corentin</span><span>Maison</span></li>
+          <li><span>Chef Ludo</span><span>Carnet de stage</span></li>
+          <li><span>Mamie Marie-France</span><span>Carnet de famille</span></li>
+          <li><span>D'après Paul Bocuse</span><span>Les classiques</span></li>
+        </ul>
+        <ul id="famlist" aria-label="Les familles et leur nombre de recettes"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="partage" aria-labelledby="partT">
+    <p class="q" data-reveal>Le chocolat chaud de ta grand-mère, ton café glacé de l'été&nbsp;? Envoie-le, je le teste et il entre dans le carnet avec ton prénom.</p>
+    <h2 id="partT" data-reveal style="--i:1"><a href="../#boire/conseils">Partage ta recette <span class="fl" aria-hidden="true">→</span></a></h2>
+    <div class="pied" data-reveal style="--i:2"><span>Montréal · 45°30′ N</span><a href="https://www.instagram.com/corentinadx/">Instagram</a></div>
+  </section>
+</main>
+
+<footer class="pied-page">
+  <div class="grid">
+    <div><h3>Le carnet</h3><ul><li><a href="../#boire/recettes">Recettes</a></li><li><a href="../#boire/ustensiles">Ustensiles</a></li><li><a href="../#boire/favoris">Favoris</a></li></ul></div>
+    <div><h3>Les carnets</h3><ul><li><a href="../#boire/accueil">Boire</a></li><li><a href="../#manger/accueil">Manger</a></li><li><a href="../#boire/adresses">Adresses</a></li></ul></div>
+    <div><h3>Ailleurs</h3><ul><li><a href="https://www.instagram.com/corentinadx/">Instagram</a></li><li><a href="../#boire/conseils">L'histoire</a></li></ul></div>
+    <div><h3>Montréal</h3><ul><li>45°30′ N · 73°34′ O</li><li>Écrit à la maison</li></ul></div>
+  </div>
+  <p class="legal"><span>L'Atelier 07 · le carnet de Corentin</span><span>Piste A · Le monument</span></p>
+</footer>
+
+<script src="carnet.js"></script>
+<script src="commun.js"></script>
+<script>
+(function(){
+  "use strict";
+  var $ = function(s){ return document.querySelector(s); };
+  var NOMS = {cafes:"Cafés",chocolats:"Chocolats",thes:"Thés",tisanes:"Tisanes",glacees:"Glacées",cocktails:"Cocktails",softs:"Softs",sirops:"Sirops",douceurs:"Douceurs"};
+
+  /* ---------- T'as combien de temps ? ---------- */
+  var poster = $("#poster"), compte = $("#compte");
+  function remplir(btn){
+    var de = +btn.dataset.de, a = +btn.dataset.a;
+    var tous = CARNET.filter(function(r){ return r.m != null && r.m >= de && r.m <= a && r.c !== "entrees"; });
+    /* des noms qui tiennent sur une ligne d'affiche, une famille différente d'abord */
+    var courts = tous.filter(function(r){ return r.n.length <= 14; });
+    var vus = {}, choix = [];
+    courts.forEach(function(r){ if (!vus[r.c] && choix.length < 6){ vus[r.c] = 1; choix.push(r); } });
+    courts.forEach(function(r){ if (choix.indexOf(r) < 0 && choix.length < 6) choix.push(r); });
+    poster.innerHTML = choix.map(function(r, i){
+      return '<li class="neuf" style="--i:'+i+'"><a href="'+A07.lien(r)+'"><span class="nom">'+A07.esc(r.n)+'</span><span class="det">'+A07.esc(r.t)+' · '+(NOMS[r.c]||"")+'</span></a></li>';
+    }).join("");
+    var lbl = btn.textContent.trim();
+    compte.textContent = tous.length + (tous.length > 1 ? " recettes" : " recette") +
+      (a >= 99999 ? " se préparent la veille." : (de === 61 ? " pour un après-midi au calme." : " tiennent en " + lbl + " ou moins."));
+  }
+  [].forEach.call(document.querySelectorAll(".chip"), function(b){
+    b.addEventListener("click", function(){
+      [].forEach.call(document.querySelectorAll(".chip"), function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      remplir(b);
+    });
+  });
+
+  /* ---------- tout le carnet ---------- */
+  var apercu = $("#apercu");
+  [].forEach.call(document.querySelectorAll(".col"), function(col){
+    var gs = col.dataset.g.split(","), rs = CARNET.filter(function(r){ return gs.indexOf(r.c) > -1; });
+    var pris = [];
+    gs.forEach(function(g){ rs.filter(function(r){ return r.c === g; }).slice(0, gs.length > 2 ? 4 : 6).forEach(function(r){ pris.push(r); }); });
+    pris = pris.slice(0, 10);
+    col.innerHTML = '<h3>'+col.dataset.nom+'</h3><ul>' + pris.map(function(r){
+      return '<li><a href="'+A07.lien(r)+'" data-n="'+A07.esc(r.n)+'">'+A07.esc(r.n)+'</a></li>';
+    }).join("") + '</ul><p class="sum">' + rs.length + ' recettes, de ' + A07.esc(pris[0].n.toLowerCase()) + ' à ' + A07.esc(rs[rs.length-1].n.toLowerCase()) + '.</p>';
+  });
+  function montrer(a){
+    var r = A07.par(a.dataset.n); if (!r) return;
+    [].forEach.call(document.querySelectorAll(".col a.lit"), function(x){ x.classList.remove("lit"); });
+    a.classList.add("lit");
+    apercu.innerHTML = '<b>'+A07.esc(r.n)+'</b>'+A07.esc(r.s)+'<span>'+A07.esc(r.t)+' · '+(NOMS[r.c]||"")+'</span>';
+  }
+  document.addEventListener("mouseover", function(e){ var a = e.target.closest && e.target.closest(".col a"); if (a) montrer(a); });
+  document.addEventListener("focusin", function(e){ var a = e.target.closest && e.target.closest(".col a"); if (a) montrer(a); });
+
+  /* ---------- familles et comptes ---------- */
+  $("#famlist").innerHTML = '<li><span><b>Familles</b></span><span></span></li>' + Object.keys(NOMS).map(function(k){
+    var n = A07.compte(k); return '<li><span>'+NOMS[k]+'</span><span>'+(n ? n : "à venir")+'</span></li>';
+  }).join("");
+
+  /* ---------- le mot qui pèse : il se tasse quand on descend ---------- */
+  var mot = $("#mot"), hero = $("#haut"), tic = false;
+  function pese(){
+    tic = false;
+    var p = Math.min(1, Math.max(0, window.scrollY / hero.offsetHeight));
+    mot.style.transform = "scale(" + (1 - p * 0.07).toFixed(4) + ")";
+  }
+  if (!A07.calme) window.addEventListener("scroll", function(){ if (!tic){ tic = true; requestAnimationFrame(pese); } }, {passive:true});
+
+  A07.reveler();
+})();
+</script>
+</body>
+</html>
